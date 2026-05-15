@@ -1,0 +1,45 @@
+# Default configuration for synthetic-data-generator
+# Override with task-specific configs in config/tasks/
+
+ollama:
+  host: "http://127.0.0.1:11434"
+  timeout: 300
+  max_retries: 3
+
+generation:
+  seed: 42
+  num_batches: 20
+  num_examples: null  # null = no hard cap
+  parallel_calls: 3
+
+filters:
+  dedup:
+    enabled: true
+    similarity_threshold: 0.85
+    ngram_size: 5
+  quality:
+    enabled: true
+    min_score: 0.3
+    min_answer_length: 10
+    max_answer_length: 8000
+    max_repetition_ratio: 0.4
+  coverage:
+    enabled: true
+    min_domain_ratio: 0.05
+    min_category_ratio: 0.03
+
+evol_instruct:
+  enabled: true
+  evol_per_batch: 2
+  temperature: 0.6
+  num_predict: 4096
+  max_generations: 3
+  method_weights:
+    broaden: 0.30
+    deepen: 0.30
+    constrain: 0.25
+    simplify: 0.15
+
+output:
+  train_split: 0.9
+  format: "jsonl"  # jsonl or parquet

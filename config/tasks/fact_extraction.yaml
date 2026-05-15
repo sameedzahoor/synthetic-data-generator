@@ -1,0 +1,63 @@
+# Fact Extraction task configuration
+# Generates per-chunk fact extraction training data with 4-case taxonomy
+
+task: fact-extraction
+
+language: both  # en, pt-br, or both (alternating batches)
+
+topics:
+  en:
+    - [IT Security Policy, it_security_policy.pdf, cybersecurity]
+    - [Employee Handbook, employee_handbook.pdf, human resources]
+    - [Anti-Money Laundering Policy, aml_policy.pdf, compliance]
+    - [Financial Audit Report, financial_audit.pdf, finance]
+    - [Clinical Trial Protocol, clinical_trial_protocol.pdf, healthcare]
+    - [Software Architecture Document, software_architecture.pdf, software engineering]
+    - [Product Safety Manual, product_safety_manual.pdf, manufacturing]
+    - [Insurance Underwriting Guidelines, insurance_underwriting.pdf, insurance]
+    - [Environmental Impact Assessment, environmental_impact.pdf, environment]
+    - [Legal Service Agreement, legal_service_agreement.pdf, legal]
+    - [Data Privacy Policy, data_privacy_policy.pdf, data protection]
+    - [Cloud Infrastructure Runbook, cloud_infra_runbook.pdf, devops]
+    - [Quality Management System, quality_management.pdf, quality assurance]
+    - [Disaster Recovery Plan, disaster_recovery_plan.pdf, business continuity]
+    - [Investment Risk Assessment, investment_risk_assessment.pdf, finance]
+  pt-br:
+    - [Política de Segurança da Informação, politica_seguranca_informacao.pdf, segurança cibernética]
+    - [Manual do Colaborador, manual_colaborador.pdf, recursos humanos]
+    - [Política de Prevenção à Lavagem de Dinheiro, politica_pld.pdf, conformidade]
+    - [Relatório de Auditoria Financeira, relatorio_auditoria.pdf, finanças]
+    - [Protocolo de Ensaio Clínico, protocolo_ensaio_clinico.pdf, saúde]
+    - [Documento de Arquitetura de Software, documento_arquitetura.pdf, engenharia de software]
+    - [Manual de Segurança de Produto, manual_seguranca_produto.pdf, manufatura]
+    - [Diretrizes de Subscrição de Seguros, diretrizes_subscricao.pdf, seguros]
+    - [Avaliação de Impacto Ambiental, avaliacao_impacto_ambiental.pdf, meio ambiente]
+    - [Contrato de Prestação de Serviços, contrato_prestacao_servicos.pdf, jurídico]
+    - [Política de Privacidade de Dados, politica_privacidade_dados.pdf, proteção de dados]
+    - [Runbook de Infraestrutura em Nuvem, runbook_infra_nuvem.pdf, devops]
+    - [Sistema de Gestão da Qualidade, sistema_gestao_qualidade.pdf, garantia de qualidade]
+    - [Plano de Recuperação de Desastres, plano_recuperacao_desastres.pdf, continuidade de negócios]
+    - [Avaliação de Risco de Investimento, avaliacao_risco_investimento.pdf, finanças]
+
+fact_extraction:
+  shared_query_examples: 4
+  cases_per_chunk: 1
+  max_examples_per_batch: 8
+  none_case_weight: 0.22
+  chunks_per_document: null  # null = random weighted selection
+
+  chunk_generation:
+    temperature: 0.7
+    num_predict: 24576
+
+  extraction_cases:
+    temperature: 0.35
+    num_predict: 4096
+
+  shared_query:
+    temperature: 0.4
+    num_predict: 1024
+
+  shared_extraction:
+    temperature: 0.25
+    num_predict: 2048
